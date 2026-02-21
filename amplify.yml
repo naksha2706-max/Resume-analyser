@@ -1,0 +1,40 @@
+version: 1
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Smart Resume Analyzer - Static Frontend Deployment"
+        - echo "No build step required for static HTML/CSS/JS"
+    build:
+      commands:
+        - echo "Copying frontend files..."
+        - mkdir -p dist
+        - cp -r frontend/* dist/
+        - echo "Frontend ready for deployment"
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths: []
+
+# Backend deployment configuration (for future use)
+# Uncomment when backend is ready to deploy
+# backend:
+#   phases:
+#     preBuild:
+#       commands:
+#         - echo "Installing Java 17 and Maven"
+#         - yum install -y java-17-amazon-corretto maven
+#     build:
+#       commands:
+#         - echo "Building Spring Boot application"
+#         - mvn clean package -DskipTests
+#     postBuild:
+#       commands:
+#         - echo "Backend build complete"
+#   artifacts:
+#     baseDirectory: target
+#     files:
+#       - '*.jar'
